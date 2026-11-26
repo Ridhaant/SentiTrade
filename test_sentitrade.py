@@ -4,14 +4,24 @@ Author : Ridhaant Ajoy Thackur
 """
 
 import pytest
-from src.sentitrade import (
-    analyse_text,
-    _DedupeCache,
-    _article_id,
-    FeedConfig,
-    SentiPipeline,
-    SentimentSignal,
-)
+try:
+    from src.sentitrade import (
+        analyse_text,
+        _DedupeCache,
+        _article_id,
+        FeedConfig,
+        SentiPipeline,
+        SentimentSignal,
+    )
+except ImportError:
+    from sentitrade import (
+        analyse_text,
+        _DedupeCache,
+        _article_id,
+        FeedConfig,
+        SentiPipeline,
+        SentimentSignal,
+    )
 
 
 class TestAnalyseText:

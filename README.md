@@ -35,6 +35,21 @@
   <img src="docs/assets/nlp-architecture-3d.svg" alt="SentiTrade 3D Isometric NLP Architecture" width="100%" />
 </p>
 
+## 3D SHA-256 Deduplication &amp; Lexicon Scoring Matrix
+
+<p align="center">
+  <img src="docs/assets/lexicon-dedup-matrix-3d.svg" alt="SentiTrade 3D O(1) SHA-256 Deduplication and NSE Lexicon Matrix" width="100%" />
+</p>
+
+### Skills Applied &amp; Engineering Learnings
+
+| Skill Area | Implemented Techniques &amp; Modules | Key Engineering Takeaway |
+| :--- | :--- | :--- |
+| **Applied Financial NLP** | VADER valence analyzer + custom NSE/BSE bullish/bearish dictionary + `×1.2` impact multipliers (`sentiment_analyzer.py`) | General-purpose sentiment tools misclassify financial terms like `"rate cut"` or `"SEBI probe"`; pairing VADER with bounded domain boosters (`[-1.0, +1.0]`) yields clean trading signals while keeping deterministic fallback if `vaderSentiment` is absent. |
+| **Memory-Bounded Data Structures** | Dual `set` + `collections.deque` bounded 10,000-entry FIFO cache over 16-char `SHA-256` URL digests (`_DedupeCache`) | Using hash-keyed FIFO eviction delivers $O(1)$ duplicate lookups while capping memory growth during continuous RSS polling. |
+| **Event-Driven Streaming &amp; UI** | `feedparser` RSS ingestion, ZeroMQ `PUSH` signal streaming (`sentitrade.py`), Plotly Dash `/intel/` heatmap (`news_dashboard.py`) | Decoupling feed ingestion/scoring from visualization over typed `SentimentSignal` dataclasses lets multiple strategy processes consume sector alerts cleanly. |
+| **Automated QA** | `17/17` `pytest` specs covering neutral/bullish/bearish boundaries, 11-sector entity tagging &amp; FIFO eviction | Explicit boundary assertions prevent lexicon score runaway and prove FIFO cache eviction under wraparound load. |
+
 ### Engineering Highlights
 - **Bounded O(1) SHA-256 Deduplication (`_DedupeCache`, `_article_id`):** Computes deterministic 16-character SHA-256 digests over article URLs in a 10,000-entry FIFO buffer, avoiding regex URL-parsing vulnerabilities and unbounded memory growth.
 - **Indian Equity Domain Lexicon (`sentiment_analyzer.py`, `sentitrade.py`):** Augments standard VADER compound scoring with NSE/BSE financial boosters (e.g., RBI rate actions, FII inflows, NPA, SEBI probes, breakouts), `×1.2` high-impact amplifiers, bounded `[-1.0, +1.0]` clipping, and 11-sector entity tagging.
@@ -52,7 +67,7 @@ SentiTrade/
 ├── test_sentitrade.py        # 17 pytest specs: sentiment bounds, sector tagging, FIFO eviction, ZMQ callbacks (109 lines)
 ├── requirements.txt          # vaderSentiment, feedparser, pyzmq, dash, plotly, pytz, requests
 └── docs/
-    ├── assets/               # Animated 3D isometric SVGs (sentitrade-3d-hero.svg, nlp-architecture-3d.svg)
+    ├── assets/               # Animated 3D isometric SVGs (sentitrade-3d-hero.svg, nlp-architecture-3d.svg, lexicon-dedup-matrix-3d.svg)
     └── screenshots/          # Live Playwright capture of Plotly Dash UI (01_sentiment_dashboard.png)
 ```
 
