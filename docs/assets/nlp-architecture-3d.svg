@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" role="img" aria-label="SentiTrade NLP classification and ZMQ signal architecture">
+  <defs>
+    <linearGradient id="stArchBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#050d0c" /><stop offset="100%" stop-color="#0b1f1c" /></linearGradient>
+    <clipPath id="saClip"><rect width="1200" height="420" rx="18" /></clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      @keyframes b { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+      .ba { animation: b 4.2s ease-in-out infinite; }
+      .bb { animation: b 4.2s ease-in-out infinite 0.55s; }
+    </style>
+  </defs>
+  <g clip-path="url(#saClip)">
+    <rect width="1200" height="420" fill="url(#stArchBg)" />
+    <text x="48" y="44" fill="#4ade80" font-size="11.5" font-weight="700" letter-spacing="1.6" class="mono">END-TO-END NLP SENTIMENT SCORING &amp; BROADCAST ARCHITECTURE</text>
+    <text x="48" y="72" fill="#ffffff" font-size="24" font-weight="800" class="sans">RSS Poller → O(1) FIFO SHA-256 Dedup → Domain Lexicon → ZMQ / Plotly Dash</text>
+
+    <path d="M185 180 L450 180 L740 180 L1015 180" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="7 7" stroke-opacity="0.7" />
+
+    <g transform="translate(185, 175)"><g class="ba">
+      <polygon points="-88,0 0,44 0,60 -88,16" fill="#0369a1" /><polygon points="0,44 88,0 88,16 0,60" fill="#075985" />
+      <polygon points="0,-44 88,0 0,44 -88,0" fill="#0ea5e9" stroke="#e0f2fe" />
+      <g transform="matrix(0.866,0.433,-0.866,0.433,-2,2)"><text x="-44" y="4" fill="#fff" font-size="12" font-weight="800" class="mono">RSS FEEDS</text></g>
+    </g></g>
+    <g transform="translate(56, 260)"><rect width="256" height="110" rx="10" fill="#091a26" stroke="#38bdf8" stroke-opacity="0.4" />
+      <text x="14" y="24" fill="#38bdf8" font-size="11.5" font-weight="700" class="mono">1. MULTI-FEED INGEST</text>
+      <text x="14" y="48" fill="#e2e8f0" font-size="12" class="sans">• ET Markets, Moneycontrol, Mint</text>
+      <text x="14" y="68" fill="#e2e8f0" font-size="12" class="sans">• RBI Press Releases &amp; US Fed</text>
+      <text x="14" y="88" fill="#7dd3fc" font-size="12" class="sans">• Nifty50, Sensex, INR, Crude</text>
+    </g>
+
+    <g transform="translate(450, 175)"><g class="bb">
+      <polygon points="-88,0 0,44 0,60 -88,16" fill="#b45309" /><polygon points="0,44 88,0 88,16 0,60" fill="#78350f" />
+      <polygon points="0,-44 88,0 0,44 -88,0" fill="#f59e0b" stroke="#fef3c7" />
+      <g transform="matrix(0.866,0.433,-0.866,0.433,-2,2)"><text x="-44" y="4" fill="#1c1917" font-size="12" font-weight="800" class="mono">SHA-256 FIFO</text></g>
+    </g></g>
+    <g transform="translate(328, 260)"><rect width="248" height="110" rx="10" fill="#211608" stroke="#f59e0b" stroke-opacity="0.4" />
+      <text x="14" y="24" fill="#fbbf24" font-size="11.5" font-weight="700" class="mono">2. O(1) DEDUPLICATION</text>
+      <text x="14" y="48" fill="#e2e8f0" font-size="12" class="sans">• 16-char SHA-256 URL key</text>
+      <text x="14" y="68" fill="#e2e8f0" font-size="12" class="sans">• Bounded 10,000-entry FIFO</text>
+      <text x="14" y="88" fill="#fde68a" font-size="12" class="sans">• Safe against URL regex DoS</text>
+    </g>
+
+    <g transform="translate(740, 175)"><g class="ba">
+      <polygon points="-88,0 0,44 0,60 -88,16" fill="#15803d" /><polygon points="0,44 88,0 88,16 0,60" fill="#166534" />
+      <polygon points="0,-44 88,0 0,44 -88,0" fill="#22c55e" stroke="#dcfce7" />
+      <g transform="matrix(0.866,0.433,-0.866,0.433,-2,2)"><text x="-48" y="4" fill="#052e16" font-size="12" font-weight="800" class="mono">NLP BOOSTERS</text></g>
+    </g></g>
+    <g transform="translate(600, 260)"><rect width="268" height="110" rx="10" fill="#0a2015" stroke="#4ade80" stroke-opacity="0.4" />
+      <text x="14" y="24" fill="#4ade80" font-size="11.5" font-weight="700" class="mono">3. LEXICON &amp; SECTORS</text>
+      <text x="14" y="48" fill="#e2e8f0" font-size="12" class="sans">• VADER + ±0.05 keyword boosters</text>
+      <text x="14" y="68" fill="#e2e8f0" font-size="12" class="sans">• High-impact ×1.2 multiplier</text>
+      <text x="14" y="88" fill="#bbf7d0" font-size="12" class="sans">• 11 NSE sector classifiers</text>
+    </g>
+
+    <g transform="translate(1015, 175)"><g class="bb">
+      <polygon points="-88,0 0,44 0,60 -88,16" fill="#991b1b" /><polygon points="0,44 88,0 88,16 0,60" fill="#7f1d1d" />
+      <polygon points="0,-44 88,0 0,44 -88,0" fill="#ef4444" stroke="#fee2e2" />
+      <g transform="matrix(0.866,0.433,-0.866,0.433,-2,2)"><text x="-44" y="4" fill="#fff" font-size="12" font-weight="800" class="mono">SIGNAL BUS</text></g>
+    </g></g>
+    <g transform="translate(888, 260)"><rect width="256" height="110" rx="10" fill="#230e12" stroke="#ef4444" stroke-opacity="0.4" />
+      <text x="14" y="24" fill="#f87171" font-size="11.5" font-weight="700" class="mono">4. ZMQ + DASHBOARD</text>
+      <text x="14" y="48" fill="#e2e8f0" font-size="12" class="sans">• ZMQ PUSH SentimentSignal</text>
+      <text x="14" y="68" fill="#e2e8f0" font-size="12" class="sans">• Sector heatmap &amp; FII/DII flows</text>
+      <text x="14" y="88" fill="#fecaca" font-size="12" class="sans">• RBI MPC / FOMC macro calendar</text>
+    </g>
+
+    <circle r="5" fill="#4ade80"><animateMotion dur="2.6s" repeatCount="indefinite" path="M185 180 L450 180 L740 180 L1015 180" /></circle>
+  </g>
+</svg>

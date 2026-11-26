@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="100%" role="img" aria-label="SentiTrade 3D isometric Indian market NLP pipeline hero">
+  <defs>
+    <radialGradient id="stBg" cx="68%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#0d2e24" /><stop offset="55%" stop-color="#071915" /><stop offset="100%" stop-color="#03090b" />
+    </radialGradient>
+    <filter id="stGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <clipPath id="stClip"><rect width="1200" height="460" rx="18" /></clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      @keyframes flt { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-7px);} }
+      .f1 { animation: flt 4.8s ease-in-out infinite; }
+      .f2 { animation: flt 4.8s ease-in-out infinite 0.55s; }
+    </style>
+  </defs>
+  <g clip-path="url(#stClip)">
+    <rect width="1200" height="460" fill="url(#stBg)" />
+    <g stroke="#22c55e" stroke-opacity="0.07" stroke-width="1">
+      <path d="M0 365 L1200 365 M0 405 L1200 405 M160 460 L460 330 M440 460 L600 330 M760 460 L780 330 M1020 460 L960 330" />
+    </g>
+
+    <g transform="translate(54, 52)">
+      <rect x="0" y="0" width="335" height="28" rx="14" fill="#0e2c1d" stroke="#22c55e" stroke-opacity="0.5" />
+      <circle cx="16" cy="14" r="4.5" fill="#4ade80"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite" /></circle>
+      <text x="30" y="18.5" fill="#bbf7d0" font-size="11.5" font-weight="700" letter-spacing="1.4" class="mono">REAL-TIME INDIAN FINANCIAL NLP ENGINE</text>
+
+      <text x="0" y="84" fill="#ffffff" font-size="44" font-weight="800" letter-spacing="-1.1" class="sans">SentiTrade</text>
+      <text x="0" y="120" fill="#4ade80" font-size="18.5" font-weight="600" class="sans">VADER + 130 NSE/BSE Lexicon Boosters · 11-Sector Intelligence UI</text>
+      <text x="0" y="150" fill="#cbd5e1" font-size="13.5" class="sans">
+        <tspan x="0" dy="0">Polls Indian &amp; global financial RSS feeds, SHA-256 deduplicates articles,</tspan>
+        <tspan x="0" dy="20">scores sector sentiment, and pushes ZMQ signals to Plotly Dash &amp; engines.</tspan>
+      </text>
+
+      <g transform="translate(0, 200)">
+        <rect x="0" y="0" width="148" height="62" rx="10" fill="#091f16" stroke="#4ade80" stroke-opacity="0.42" />
+        <text x="14" y="29" fill="#4ade80" font-size="22" font-weight="800" class="mono">11</text>
+        <text x="14" y="48" fill="#bbf7d0" font-size="11.5" class="sans">NSE Sector Buckets</text>
+
+        <rect x="160" y="0" width="158" height="62" rx="10" fill="#091b2b" stroke="#38bdf8" stroke-opacity="0.42" />
+        <text x="174" y="29" fill="#38bdf8" font-size="22" font-weight="800" class="mono">SHA-256</text>
+        <text x="174" y="48" fill="#bae6fd" font-size="11.5" class="sans">10K FIFO Article Dedup</text>
+
+        <rect x="330" y="0" width="136" height="62" rx="10" fill="#1e170a" stroke="#fbbf24" stroke-opacity="0.42" />
+        <text x="344" y="29" fill="#fbbf24" font-size="22" font-weight="800" class="mono">17 / 17</text>
+        <text x="344" y="48" fill="#fde68a" font-size="11.5" class="sans">Pytest Passing</text>
+      </g>
+
+      <g transform="translate(0, 290)" class="mono" font-size="11.5" font-weight="600">
+        <rect x="0" y="0" width="96" height="26" rx="6" fill="#0f291c" stroke="#22c55e" stroke-opacity="0.35" /><text x="12" y="17" fill="#86efac">VADER</text>
+        <rect x="106" y="0" width="114" height="26" rx="6" fill="#0e2436" stroke="#38bdf8" stroke-opacity="0.35" /><text x="118" y="17" fill="#7dd3fc">Plotly Dash</text>
+        <rect x="230" y="0" width="108" height="26" rx="6" fill="#291215" stroke="#ef4444" stroke-opacity="0.35" /><text x="242" y="17" fill="#fca5a5">ZMQ PUSH</text>
+        <rect x="348" y="0" width="118" height="26" rx="6" fill="#21180b" stroke="#f59e0b" stroke-opacity="0.35" /><text x="360" y="17" fill="#fcd34d">feedparser</text>
+      </g>
+    </g>
+
+    <g stroke="#4ade80" stroke-width="2" stroke-dasharray="5 5" opacity="0.6">
+      <line x1="850" y1="130" x2="850" y2="335" />
+    </g>
+
+    <g transform="translate(850, 315)"><g class="f2">
+      <polygon points="-155,0 0,76 0,96 -155,20" fill="#78350f" /><polygon points="0,76 155,0 155,20 0,96" fill="#451a03" />
+      <polygon points="0,-76 155,0 0,76 -155,0" fill="#d97706" stroke="#fde68a" stroke-width="1.5" />
+      <g transform="matrix(0.866,0.433,-0.866,0.433,-3,2)"><text x="-74" y="4" fill="#fff" font-size="13.5" font-weight="800" class="mono">ZMQ + DASH INTEL</text></g>
+    </g></g>
+
+    <g transform="translate(850, 224)"><g class="f1">
+      <polygon points="-140,0 0,68 0,86 -140,18" fill="#0369a1" /><polygon points="0,68 140,0 140,18 0,86" fill="#075985" />
+      <polygon points="0,-68 140,0 0,68 -140,0" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5" />
+      <g transform="matrix(0.866,0.433,-0.866,0.433,-3,2)"><text x="-72" y="4" fill="#fff" font-size="13.5" font-weight="800" class="mono">VADER + BOOSTERS</text></g>
+    </g></g>
+
+    <g transform="translate(850, 134)"><g class="f2">
+      <polygon points="-125,0 0,62 0,80 -125,18" fill="#15803d" /><polygon points="0,62 125,0 125,18 0,80" fill="#166534" />
+      <polygon points="0,-62 125,0 0,62 -125,0" fill="#22c55e" stroke="#dcfce7" stroke-width="1.7" />
+      <g transform="matrix(0.866,0.433,-0.866,0.433,-3,2)"><text x="-64" y="4" fill="#052e16" font-size="13.5" font-weight="800" class="mono">RSS + SHA-256</text></g>
+    </g></g>
+
+    <circle r="4.8" fill="#4ade80" filter="url(#stGlow)"><animateMotion dur="2.3s" repeatCount="indefinite" path="M850,130 L850,335" /></circle>
+
+    <rect x="0" y="426" width="1200" height="34" fill="#02070a" fill-opacity="0.92" />
+    <text x="54" y="447" fill="#86efac" font-size="11" class="mono">github.com/Ridhaant/SentiTrade  ·  sentitrade.py · sentiment_analyzer.py · news_dashboard.py</text>
+  </g>
+</svg>
